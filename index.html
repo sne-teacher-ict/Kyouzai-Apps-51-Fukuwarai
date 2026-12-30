@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>福笑い｜お正月あそび</title>
+<style>
+:root{
+ --paper:#fff9ee;--white:#fffefb;--ink:#322b27;--muted:#706158;
+ --red:#a7352e;--red-dark:#87251f;--red-soft:#fcebe3;--line:#e8d8c5;
+ --gold:#b78342;--green:#286b51;--green-soft:#e7f2e9;
+ font-family:"Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+ font-size:18px;color:var(--ink);background:var(--paper);font-weight:600;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overscroll-behavior:none}
+body{-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;line-height:1.25;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:4px solid #246eab;outline-offset:4px}
+button:disabled{cursor:default}
+button,svg{user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+ruby{ruby-align:center}
+rt{font-size:.49em;font-weight:700;line-height:1;color:inherit}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.topbar{background:#fffefa;border-bottom:2px solid var(--line);min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(14px,3vw,38px);flex-shrink:0}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:43px;height:43px;flex:none}
+.brand-title{font-size:clamp(26px,3.2vw,38px);font-weight:900;letter-spacing:.05em;white-space:nowrap;line-height:1.05;color:var(--red)}
+.brand-caption{font-size:14px;color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+.btn{min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 19px;border-radius:12px;border:2px solid transparent;font-weight:800;font-size:clamp(18px,2vw,22px);white-space:nowrap}
+.btn-primary{background:var(--red);border-color:var(--red-dark);color:#fff;box-shadow:0 3px 0 #79251e}
+.btn-primary:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #79251e}
+.btn-primary:disabled{background:#e9e0d3;color:#81766b;border-color:#e2d6c7;box-shadow:none}
+.btn-secondary{background:#fffefb;border-color:#d8c7b4;color:var(--ink);box-shadow:0 2px 0 #e6d8c9}
+.btn-secondary:disabled{color:#a99c91;border-color:#e8dfd3;box-shadow:none}
+.btn svg{width:24px;height:24px;flex:none}
+.screen{width:100%;max-width:1480px;margin:0 auto;padding:clamp(14px,2vw,28px);flex:1;min-height:0}
+.setup{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.section-title{font-size:clamp(24px,3.2vw,34px);font-weight:900;letter-spacing:.01em;line-height:1.35;margin:0 0 14px;color:var(--ink)}
+.section-title span{color:var(--red)}
+.face-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.face-card{background:var(--white);border:2px solid var(--line);border-radius:16px;position:relative;padding:5px 8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;gap:0;box-shadow:0 2px 0 #eadccc}
+.face-card svg{width:100%;max-height:clamp(120px,23vh,220px);aspect-ratio:1/1;display:block}
+.face-card .face-name{font-size:clamp(20px,2.4vw,26px);font-weight:850;white-space:nowrap}
+.face-card .selected-indicator{position:absolute;top:8px;right:8px;background:#f2ebe0;border:2px solid #ddcdbb;border-radius:50%;color:transparent;width:28px;height:28px;display:grid;place-items:center;font-size:18px;font-weight:900}
+.face-card[aria-pressed="true"]{background:#fff2e8;border:3px solid var(--red);padding:4px 7px 9px;box-shadow:0 3px 0 #e7b8a0}
+.face-card[aria-pressed="true"] .selected-indicator{background:var(--red);color:#fff;border-color:var(--red)}
+.mode-panel{background:var(--white);border:2px solid var(--line);border-radius:20px;padding:clamp(15px,2vw,24px);box-shadow:0 3px 0 #ebdece;display:flex;flex-direction:column;gap:14px}
+.mode-panel .section-title{margin:0}
+.mode-card{display:grid;grid-template-columns:74px 1fr;align-items:center;text-align:left;gap:12px;background:#fffdf8;border:2px solid var(--line);border-radius:14px;padding:10px 11px}
+.mode-card[aria-pressed="true"]{background:#fff2e8;border:3px solid var(--red);padding:9px 10px}
+.mode-card svg{width:74px;height:74px;display:block}
+.mode-title{font-weight:900;font-size:clamp(19px,2.2vw,25px);line-height:1.3;margin-bottom:4px}
+.mode-explain{font-size:clamp(14px,1.65vw,17px);line-height:1.55;color:#5e5249;font-weight:650}
+.start-btn{min-height:65px;font-size:clamp(22px,2.8vw,28px);margin-top:6px}
+.start-btn svg{width:30px;height:30px}
+.play{display:flex;flex-direction:column;gap:12px}
+.play-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.play-title{font-size:clamp(23px,3vw,32px);margin:0;line-height:1.35;font-weight:900}
+.mode-label{border:2px solid #ead0b8;background:#fff6e5;color:#774a26;border-radius:9px;font-size:clamp(15px,1.8vw,19px);padding:8px 12px;font-weight:800;white-space:nowrap}
+.play-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(14px,2vw,24px)}
+.board-card{border-radius:20px;border:2px solid var(--line);background:var(--white);min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;position:relative}
+.board-wrap{min-height:0;flex:1;width:100%;display:grid;place-items:center;overflow:hidden}
+.board{display:block;width:100%;height:100%;max-width:100%;max-height:100%;aspect-ratio:1;touch-action:none;overflow:hidden}
+.board.is-selected{cursor:crosshair}
+.board.is-selected .movable{cursor:crosshair}
+.movable{cursor:grab}
+.movable:active{cursor:grabbing}
+.instruction{width:100%;min-height:42px;text-align:center;font-size:clamp(16px,2vw,20px);line-height:1.4;color:#55463a;background:#fbf3e9;border-radius:10px;padding:8px;flex-shrink:0}
+.instruction.active{background:#fbe7dc;color:#8c3028}
+.palette{min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+.progress-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:850;font-size:clamp(17px,2vw,21px);min-height:28px}
+.progress-count{font-size:clamp(18px,2vw,23px);font-variant-numeric:tabular-nums;color:var(--green)}
+.progress-dots{display:flex;gap:5px}
+.progress-dots span{width:13px;height:13px;border-radius:50%;background:#e6dacf;border:1px solid #d8cbbb}
+.progress-dots span.done{background:var(--green);border-color:var(--green)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;flex:1;min-height:0}
+.part-card{border:2px solid #d9c9b5;border-radius:13px;background:var(--white);position:relative;display:grid;grid-template-columns:minmax(46px,1fr) minmax(60px,1.05fr);align-items:center;justify-items:center;gap:5px;padding:8px 7px;min-height:62px;touch-action:none;box-shadow:0 2px 0 #e8d9ca}
+.part-card svg{width:100%;height:auto;max-height:76px;display:block;overflow:visible;pointer-events:none}
+.part-card .part-label{font-size:clamp(17px,2.05vw,24px);font-weight:850;line-height:1.15;white-space:nowrap;pointer-events:none}
+.part-card .part-status{display:none;position:absolute;top:5px;right:5px;color:var(--green);background:#e0efe2;border-radius:20px;width:23px;height:23px;font-size:16px;font-weight:900;align-items:center;justify-content:center;pointer-events:none}
+.part-card.placed{background:#eef5ea;border-color:#a2c1a6;box-shadow:none}
+.part-card.placed .part-status{display:flex}
+.part-card.placed[disabled]{opacity:1;color:#526c58}
+.part-card.placed[disabled] svg{opacity:.56}
+.part-card.selected{background:#fff0e2;border:3px solid var(--red);padding:7px 6px;box-shadow:0 3px 0 #e7b8a0}
+.part-card.selected .part-status{display:none}
+.play-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex-shrink:0}
+.play-actions .btn{padding:8px 5px}
+.finish-btn{min-height:62px;font-size:clamp(22px,2.7vw,30px);flex-shrink:0}
+.finish-btn svg{width:30px;height:30px}
+.ghost{position:fixed;z-index:10;pointer-events:none;filter:drop-shadow(0 3px 3px #3e2b1a44);overflow:visible;transform:translate(-50%,-50%);opacity:.96}
+.result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:12px}
+.result-title{font-size:clamp(30px,4.6vw,52px);font-weight:950;letter-spacing:.06em;color:var(--red);margin:0;line-height:1.25}
+.result-card{background:var(--white);border:2px solid var(--line);border-radius:24px;width:100%;max-width:680px;flex:1;min-height:0;display:grid;place-items:center;padding:12px;box-shadow:0 3px 0 #e9dbca}
+.result-art{height:100%;width:100%;max-width:min(100%,590px);display:block;aspect-ratio:1}
+.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;flex-shrink:0;width:100%;max-width:900px;padding-bottom:3px}
+.result-actions .btn{flex:1;min-width:170px}
+.save-message{min-height:22px;font-size:15px;margin:0;color:var(--muted)}
+.save-fallback{position:fixed;inset:0;z-index:20;background:#332921aa;display:grid;place-items:center;padding:20px}
+.save-dialog{background:#fffefb;padding:20px;border-radius:16px;max-width:500px;max-height:95vh;overflow:auto;display:flex;flex-direction:column;gap:12px;text-align:center}
+.save-dialog img{width:100%;height:auto}
+.save-dialog p{margin:0;line-height:1.5}
+@media (orientation:landscape) and (min-width:760px){
+ .app{height:100vh;height:100dvh;overflow:hidden}
+ .setup{align-content:center}
+ .face-grid{gap:10px}
+ .face-card svg{max-height:clamp(90px,22vh,210px)}
+ .game-active .topbar{min-height:64px;padding-block:7px}
+ .game-active .brand-mark{width:37px;height:37px}
+ .game-active .brand-title{font-size:30px}
+ .game-active .brand-caption{font-size:13px}
+ .board-wrap{position:relative}
+ .board{position:absolute;inset:0;margin:auto}
+ .result-art{max-height:100%}
+ .result-card{position:relative;width:min(70vw,680px)}
+ .result-art{position:absolute;inset:0;margin:auto}
+}
+@media (orientation:landscape) and (max-height:660px) and (min-width:760px){
+ .topbar{min-height:56px;padding-block:6px}
+ .brand-mark{width:34px;height:34px}.brand-title{font-size:27px}.brand-caption{font-size:12px}
+ .screen{padding:12px 18px}
+ .section-title{margin-bottom:9px;font-size:25px}
+ .mode-panel{gap:9px;padding:13px}
+ .mode-card{grid-template-columns:60px 1fr;padding:8px}
+ .mode-card[aria-pressed="true"]{padding:7px}
+ .mode-card svg{width:60px;height:60px}
+ .mode-title{font-size:21px}.mode-explain{font-size:15px}
+ .start-btn{min-height:55px}
+ .play{gap:8px}.play-layout{gap:14px}
+ .board-card{padding:6px}.instruction{min-height:34px;padding:5px}
+ .palette{gap:7px}.parts{gap:7px}.part-card{min-height:48px;padding:5px}.part-card.selected{padding:4px}
+ .part-card svg{max-height:60px}
+ .btn{min-height:46px}.finish-btn{min-height:51px}
+ .game-active .topbar{min-height:56px}
+ .result{gap:8px;padding-top:8px}
+}
+@media (max-width:759px), (orientation:portrait){
+ .setup{grid-template-columns:1fr;gap:22px;max-width:760px}
+ .face-card svg{max-height:200px}
+ .mode-panel{gap:12px}
+ .mode-card{grid-template-columns:72px 1fr}
+ .play-layout{grid-template-columns:1fr;gap:15px}
+ .board-card{padding:9px}
+ .board-wrap{aspect-ratio:1/1;flex:none;max-height:65vh}
+ .board{max-height:65vh}
+ .parts{grid-template-rows:repeat(3,minmax(76px,auto))}
+ .palette{gap:12px}
+ .part-card svg{max-height:74px}
+ .screen{padding:14px}
+ .result-card{flex:none;max-width:600px}
+ .result-art{max-height:64vh}
+ .result-actions .btn{flex:1 1 190px}
+}
+@media (max-width:440px){
+ .topbar{padding:8px 12px;min-height:61px;gap:7px}.brand-mark{width:36px;height:36px}.brand{gap:8px}
+ .brand-caption{display:none}
+ .topbar .btn{min-height:45px;padding:7px 9px;font-size:16px}
+ .topbar .btn svg{width:19px;height:19px}
+ .face-grid{gap:8px}
+ .face-card{padding:5px 3px 8px}
+ .face-card[aria-pressed="true"]{padding:4px 2px 7px}
+ .face-card .face-name{font-size:17px}
+ .face-card .selected-indicator{width:24px;height:24px;font-size:15px;top:4px;right:4px}
+ .mode-label{padding:6px 8px;font-size:14px}
+ .play-title{font-size:21px}
+ .part-card{grid-template-columns:1fr 1fr}
+ .progress-dots{gap:3px}.progress-dots span{width:10px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app" class="app">
+<header class="topbar">
+ <div class="brand">
+  <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+   <circle cx="24" cy="24" r="23" fill="#aa3730"/><circle cx="24" cy="24" r="19.5" fill="none" stroke="#fce9d2" stroke-width="1.5"/>
+   <path d="M14 20Q17 15 21 20M27 20Q31 15 34 20M16 28Q24 38 32 28" stroke="#fff7e5" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <circle cx="12" cy="26" r="2.1" fill="#f2b2a1"/><circle cx="36" cy="26" r="2.1" fill="#f2b2a1"/>
+  </svg>
+  <div><div class="brand-title"><ruby>福笑<rt>ふくわら</rt></ruby>い</div><div class="brand-caption">お<ruby>正月<rt>しょうがつ</rt></ruby>あそび</div></div>
+ </div>
+ <button id="chooseFace" class="btn btn-secondary" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><ruby>顔<rt>かお</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</span></button>
+</header>
+<main id="setup" class="screen setup">
+ <section aria-labelledby="facesHeading">
+  <h1 id="facesHeading" class="section-title"><span><ruby>顔<rt>かお</rt></ruby></span>を<ruby>選<rt>えら</rt></ruby>ぼう</h1>
+  <div id="faceGrid" class="face-grid"></div>
+ </section>
+ <section class="mode-panel" aria-labelledby="modeHeading">
+  <h2 id="modeHeading" class="section-title"><ruby>遊<rt>あそ</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぼう</h2>
+  <button id="easyMode" class="mode-card" aria-pressed="true" data-mode="easy">
+   <svg viewBox="0 0 90 90" aria-hidden="true"><rect x="3" y="3" width="84" height="84" rx="15" fill="#f9e6d6"/><ellipse cx="45" cy="46" rx="28" ry="32" fill="#fff0db" stroke="#8b5750" stroke-width="3"/><path d="M28 34q7-7 14 0m6 0q7-7 14 0" fill="none" stroke="#534139" stroke-width="4" stroke-linecap="round"/><path d="M45 43l-4 8h7" fill="none" stroke="#b47561" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 60q13 13 26 0" fill="#e2736d" stroke="#923b3d" stroke-width="3" stroke-linejoin="round"/></svg>
+   <div><div class="mode-title">かんたんモード</div><div class="mode-explain">パーツを<ruby>見<rt>み</rt></ruby>ながら<br>おく。</div></div>
+  </button>
+  <button id="blindMode" class="mode-card" aria-pressed="false" data-mode="blind">
+   <svg viewBox="0 0 90 90" aria-hidden="true"><rect x="3" y="3" width="84" height="84" rx="15" fill="#f9e6d6"/><ellipse cx="45" cy="46" rx="28" ry="32" fill="#fff0db" stroke="#8b5750" stroke-width="3"/><path d="M39 36q-1-7 6-7 7 0 7 6 0 4-5 7l-2 5" fill="none" stroke="#a7352e" stroke-width="4.5" stroke-linecap="round"/><circle cx="45" cy="55" r="2.7" fill="#a7352e"/></svg>
+   <div><div class="mode-title"><ruby>福笑<rt>ふくわら</rt></ruby>いモード</div><div class="mode-explain"><ruby>完成<rt>かんせい</rt></ruby>するまで<br>パーツが<ruby>見<rt>み</rt></ruby>えない。</div></div>
+  </button>
+  <button id="start" class="btn btn-primary start-btn">はじめる<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </section>
+</main>
+<main id="play" class="screen play" hidden>
+ <div class="play-heading"><h1 class="play-title">パーツをおこう</h1><div id="modeLabel" class="mode-label"></div></div>
+ <div class="play-layout">
+  <section class="board-card" aria-label="顔の台紙">
+   <div class="board-wrap"><svg id="board" class="board" viewBox="0 0 500 500" role="img" aria-label="顔の台紙。パーツを選んで、置きたい場所をタップできます。" xmlns="http://www.w3.org/2000/svg"></svg></div>
+   <div id="instruction" class="instruction" aria-live="polite">パーツを<ruby>選<rt>えら</rt></ruby>んで、<ruby>顔<rt>かお</rt></ruby>におこう</div>
+  </section>
+  <section class="palette" aria-label="顔のパーツと操作">
+   <div class="progress-row"><span>パーツ <span id="partCount" class="progress-count">0 / 6</span></span><div class="progress-dots" id="progressDots" aria-hidden="true"></div></div>
+   <div id="parts" class="parts"></div>
+   <div class="play-actions">
+    <button id="undo" class="btn btn-secondary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12H9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>もどす</button>
+    <button id="reset" class="btn btn-secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>やり<ruby>直<rt>なお</rt></ruby>し</button>
+   </div>
+   <button id="finish" class="btn btn-primary finish-btn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><ruby>完成<rt>かんせい</rt></ruby></button>
+  </section>
+ </div>
+</main>
+<main id="result" class="screen result" hidden>
+ <h1 class="result-title" tabindex="-1">できあがり！</h1>
+ <div class="result-card"><svg id="resultArt" class="result-art" viewBox="0 0 500 500" role="img" aria-label="できあがった顔" xmlns="http://www.w3.org/2000/svg"></svg></div>
+ <div class="result-actions">
+  <button id="again" class="btn btn-primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>もう<ruby>一度<rt>いちど</rt></ruby></button>
+  <button id="resultChoose" class="btn btn-secondary"><ruby>別<rt>べつ</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</button>
+  <button id="saveImage" class="btn btn-secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><ruby>画像<rt>がぞう</rt></ruby>を<ruby>保存<rt>ほぞん</rt></ruby></button>
+ </div>
+ <p id="saveMessage" class="save-message" aria-live="polite"></p>
+</main>
+</div>
+<div id="saveFallback" class="save-fallback" role="dialog" aria-modal="true" aria-label="画像を保存" hidden>
+ <div class="save-dialog"><p>画像を長押しして保存、または右クリックして保存してください。</p><img id="fallbackImage" alt="できあがった福笑い"><button id="closeFallback" class="btn btn-secondary">とじる</button></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ink='#493733', hair='#392f32', skin='#ffe0bc', brown='#8e5943';
+const path=(d,fill='none',stroke=ink,sw=5)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ellipse=(cx,cy,rx,ry,fill,stroke='none',sw=0)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const circle=(cx,cy,r,fill,stroke='none',sw=0)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const group=(content,x=0,y=0,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${content}</g>`;
+const cheek=(x,y,rx=29,ry=15)=>ellipse(x,y,rx,ry,'#f3a5a0');
+const ear=(x,y,fill=skin)=>ellipse(x,y,27,39,fill,ink,5)+path(`M${x} ${y-15}q-10 11 0 24`,'none','#c88e7b',4);
+const eyes=(rx=22,ry=25,iris=ink,white=true)=> (white?ellipse(0,0,rx+12,ry+3,'#fffaf0',ink,4):'')+ellipse(0,0,rx,ry,iris)+circle(-5,-8,5,'#fffef5');
+const slimEyes=(tilt=0)=>`<g transform="rotate(${tilt})">${path('M-33 7 Q0 -24 33 7','none',ink,8)}${path('M-25 1 Q0 -16 25 1','none',ink,3)}</g>`;
+const brow=(bend=0,color=ink)=>path(`M-31 ${5+bend} Q0 -16 31 ${1-bend}`,'none',color,9);
+const humanNose=(fill='#efb58f')=>path('M-3-29 Q-10-10-17 6 Q-22 19-4 19 Q9 19 15 13 Q20 5 9 2','none','#aa6b55',5)+path('M-3 12 Q4 16 9 10','none',fill,4);
+const smile=(color='#da6f6b')=>path('M-40-7 Q0 10 40-7 Q32 34 0 35 Q-32 34-40-7Z',color,'#8d3f43',4)+path('M-30 0 Q0 6 30 0','none','#fff3db',4);
+const smallSmile=()=>path('M-30 0 Q0 30 30 0','none','#a84544',7);
+const noseCat=()=>path('M-27-10 Q0-23 27-10 Q25 3 0 16 Q-25 3-27-10Z','#cd7b75',ink,4);
+const catMouth=()=>path('M0-15 V0 Q-3 19-22 15 Q-32 13-35 5 M0 0Q3 19 22 15 Q32 13 35 5','none',ink,6);
+const dogNose=()=>path('M-36-13 Q0-31 36-13 Q31 9 0 18 Q-31 9-36-13Z','#493532',ink,4)+ellipse(-9,-12,12,5,'#8e716b');
+const dogMouth=()=>path('M0-25 V-10 Q-6 5-24 4 Q-38 3-42-9 M0-10 Q6 5 24 4 Q38 3 42-9','none',ink,6)+path('M-15 2 Q-19 34 0 35 Q19 34 15 2','#ed8f91',ink,4)+path('M0 14V27','none','#cb6d72',3);
+const pieces=[
+ {id:'rightEye',label:'<ruby>右目<rt>みぎめ</rt></ruby>',plain:'右目'},
+ {id:'leftEye',label:'<ruby>左目<rt>ひだりめ</rt></ruby>',plain:'左目'},
+ {id:'rightBrow',label:'<ruby>右眉毛<rt>みぎまゆげ</rt></ruby>',plain:'右眉毛'},
+ {id:'leftBrow',label:'<ruby>左眉毛<rt>ひだりまゆげ</rt></ruby>',plain:'左眉毛'},
+ {id:'nose',label:'<ruby>鼻<rt>はな</rt></ruby>',plain:'鼻'},
+ {id:'mouth',label:'<ruby>口<rt>くち</rt></ruby>',plain:'口'}
+];
+const defaults={
+ rightEye:[184,238],leftEye:[316,238],rightBrow:[184,188],leftBrow:[316,188],nose:[250,285],mouth:[250,342]
+};
+const faces={
+ okame:{
+  name:'おかめ',label:'おかめ',
+  base:
+   ellipse(129,140,53,66,hair,ink,6)+ellipse(371,140,53,66,hair,ink,6)+
+   path('M250 68 C145 64 97 134 91 228 C84 328 115 415 190 435 C223 448 277 448 310 435 C385 415 416 328 409 228 C403 134 355 64 250 68Z','#ffe3c6',ink,6)+
+   path('M104 186 C102 94 157 57 250 57 C343 57 398 94 396 186 C365 157 332 150 306 150 Q273 145 250 111 Q227 145 194 150 C168 150 135 157 104 186Z',hair,ink,5)+
+   path('M138 120 Q170 82 223 80 M314 90 Q352 104 368 129','none','#675357',5)+
+   cheek(142,300,31,20)+cheek(358,300,31,20),
+  parts:{rightEye:slimEyes(-6),leftEye:slimEyes(6),rightBrow:brow(-2),leftBrow:brow(2),nose:humanNose('#cd8b72'),mouth:path('M-42-5 Q0 20 42-5 Q29 32 0 32 Q-29 32-42-5Z','#e68478','#943f40',4)},
+  positions:{...defaults,rightEye:[176,231],leftEye:[324,231],rightBrow:[176,182],leftBrow:[324,182],nose:[250,276],mouth:[250,342]}
+ },
+ hyottoko:{
+  name:'ひょっとこ',label:'ひょっとこ',
+  base:
+   path('M97 217 C67 158 87 91 132 60 Q207 12 296 49 Q393 51 422 141 L414 243 Q421 353 356 416 Q280 463 192 434 Q106 423 89 331 Q80 263 97 217Z','#fff6df',ink,6)+
+   path('M117 201 C118 132 163 97 238 102 C324 97 389 137 389 229 C406 322 361 412 282 427 C189 449 114 390 99 309 Q88 247 117 201Z','#f7ca99',ink,6)+
+   path('M95 210 Q70 119 132 68 Q201 19 291 54 L331 62 Q397 78 422 140 L405 220 Q367 136 304 127 Q205 93 119 184Z','#fff6df',ink,5)+
+   path('M88 184Q91 104 160 67 M405 170 Q395 112 360 96','none','#d7c6ab',4)+
+   path('M113 197 Q71 194 52 234 Q89 252 126 229 M112 207 Q89 251 98 274 Q126 256 136 228','#fff6df',ink,5)+
+   circle(135,126,7,'#4d7894')+circle(190,80,7,'#4d7894')+circle(254,78,7,'#4d7894')+circle(318,97,7,'#4d7894')+circle(378,132,7,'#4d7894')+circle(86,224,6,'#4d7894')+
+   cheek(145,306,24,14)+cheek(351,306,22,13),
+  parts:{rightEye:eyes(17,21),leftEye:path('M-28 7 Q0 -21 28 7','none',ink,8),rightBrow:brow(-10),leftBrow:brow(9),nose:path('M0-30 Q-11-17-16-1 Q-29 18-7 21 Q14 21 16 11 Q22 1 7-1','none','#a66448',6),mouth:ellipse(0,0,30,38,'#e38f73','#974b3b',5)+ellipse(5,0,13,23,'#7c3b34','#9e4c3e',3)},
+  positions:{...defaults,rightEye:[176,233],leftEye:[318,245],rightBrow:[173,183],leftBrow:[321,192],nose:[246,280],mouth:[293,352]}
+ },
+ man:{
+  name:'男性',label:'<ruby>男性<rt>だんせい</rt></ruby>',
+  base:
+   ear(102,260)+ear(398,260)+
+   path('M250 76 C147 76 108 146 112 243 L121 326 Q135 402 215 431 Q250 444 285 431 Q365 402 379 326 L388 243 C392 146 353 76 250 76Z',skin,ink,6)+
+   path('M111 231 Q93 194 106 140 Q116 80 170 61 Q228 37 270 62 Q326 46 368 88 Q409 129 389 231 L367 185 L346 130 Q310 157 250 147 Q203 167 161 156 L135 206Z','#453a35',ink,5)+
+   path('M140 139 Q170 90 226 89 M250 94 Q307 73 351 109','none','#79665c',5),
+  parts:{rightEye:eyes(17,21),leftEye:eyes(17,21),rightBrow:brow(-2,'#413631'),leftBrow:brow(2,'#413631'),nose:humanNose(),mouth:smile('#cf766b')},
+  positions:defaults
+ },
+ woman:{
+  name:'女性',label:'<ruby>女性<rt>じょせい</rt></ruby>',
+  base:
+   path('M95 210 Q81 92 163 57 Q251 19 337 57 Q422 92 405 217 L426 402 Q367 445 314 422 L186 422 Q133 445 74 402Z','#5c3b35',ink,6)+
+   path('M250 78 C160 78 115 150 116 241 Q113 326 166 386 Q209 432 250 432 Q291 432 334 386 Q387 326 384 241 C385 150 340 78 250 78Z','#ffe4ce',ink,6)+
+   path('M113 231 Q88 147 120 100 Q169 37 250 50 Q315 41 365 89 Q413 139 387 231 Q373 192 345 171 Q281 165 228 113 Q195 161 141 181Z','#654039',ink,5)+
+   path('M136 130 Q182 73 220 77 M260 78 Q318 77 355 119','none','#95635a',5)+
+   path('M96 256 Q102 345 83 391 M404 256 Q398 345 417 391','none','#8e5b4d',5)+
+   circle(122,282,8,'#dfaa54',ink,3)+circle(378,282,8,'#dfaa54',ink,3)+cheek(150,302,24,12)+cheek(350,302,24,12),
+  parts:{rightEye:eyes(17,23,'#553b35')+path('M-27-9l-10-9 M-21-17l-5-11','none',ink,4),leftEye:eyes(17,23,'#553b35')+path('M27-9l10-9 M21-17l5-11','none',ink,4),rightBrow:brow(-2,'#654039'),leftBrow:brow(2,'#654039'),nose:humanNose('#db9b83'),mouth:path('M-37-5 Q-17-15 0-7 Q17-15 37-5 Q20 24 0 24 Q-20 24-37-5Z','#d76469','#9f424b',4)+path('M-25-4Q0 4 25-4','none','#f4b2ac',3)},
+  positions:defaults
+ },
+ cat:{
+  name:'ねこ',label:'ねこ',
+  base:
+   path('M92 203 Q63 120 83 53 Q164 73 196 120 Q250 107 304 120 Q336 73 417 53 Q437 120 408 203 Q445 238 431 316 Q405 421 250 433 Q95 421 69 316 Q55 238 92 203Z','#f5b768',ink,6)+
+   path('M102 79 Q151 96 173 139 L113 177 Q97 127 102 79Z','#e59488',ink,4)+
+   path('M398 79 Q349 96 327 139 L387 177 Q403 127 398 79Z','#e59488',ink,4)+
+   path('M70 284 C118 244 159 263 178 310 Q250 267 322 310 C341 263 382 244 430 284 Q433 418 250 433 Q67 418 70 284Z','#ffebcc','none',0)+
+   path('M250 124v39 M201 130l16 29 M299 130l-16 29','none','#c87949',9)+
+   path('M94 292l-35-9 M97 316l-43 4 M406 292l35-9 M403 316l43 4','none',ink,4),
+  parts:{rightEye:eyes(12,26,'#533e32'),leftEye:eyes(12,26,'#533e32'),rightBrow:path('M-23 2Q0-10 23 2','none','#8f5b3e',7),leftBrow:path('M-23 2Q0-10 23 2','none','#8f5b3e',7),nose:noseCat(),mouth:catMouth()},
+  positions:{...defaults,rightEye:[169,228],leftEye:[331,228],rightBrow:[169,178],leftBrow:[331,178],nose:[250,290],mouth:[250,338]}
+ },
+ dog:{
+  name:'いぬ',label:'いぬ',
+  base:
+   path('M159 115 Q105 73 63 116 Q30 164 48 272 Q62 336 109 318 Q146 302 166 237Z','#9b6345',ink,6)+
+   path('M341 115 Q395 73 437 116 Q470 164 452 272 Q438 336 391 318 Q354 302 334 237Z','#9b6345',ink,6)+
+   path('M250 84 Q151 77 114 166 Q86 227 106 307 Q120 392 192 422 Q250 445 308 422 Q380 392 394 307 Q414 227 386 166 Q349 77 250 84Z','#e6b683',ink,6)+
+   path('M115 172 Q130 107 197 94 Q215 121 202 153 Q168 179 171 226 Q126 226 106 212Z','#bc8156','none',0)+
+   path('M250 91 Q275 136 268 179 Q259 214 250 243 Q241 214 232 179 Q225 136 250 91Z','#fff0d6','none',0)+
+   ellipse(250,337,99,78,'#fff0d6')+circle(190,327,3,'#b88d70')+circle(205,336,3,'#b88d70')+circle(310,327,3,'#b88d70')+circle(295,336,3,'#b88d70'),
+  parts:{rightEye:eyes(19,24,'#4e3931',false),leftEye:eyes(19,24,'#4e3931',false),rightBrow:path('M-24 4 Q0-12 24 4','none','#93603e',8),leftBrow:path('M-24 4 Q0-12 24 4','none','#93603e',8),nose:dogNose(),mouth:dogMouth()},
+  positions:{...defaults,rightEye:[180,231],leftEye:[320,231],rightBrow:[180,185],leftBrow:[320,185],nose:[250,300],mouth:[250,356]}
+ }
+};
+function svgPart(face,id){return faces[face].parts[id];}
+function faceArtwork(face,positions,interactive=false){
+ let result=faces[face].base;
+ for(const p of pieces){
+  const pos=positions[p.id];if(!pos)continue;
+  const attr=interactive?` class="movable" data-piece="${p.id}"`:'';
+  // The transparent hit area makes a small drawn part easier to grab.
+  result+=`<g transform="translate(${pos[0]} ${pos[1]})"${attr}>${interactive?'<rect x="-58" y="-44" width="116" height="88" rx="10" fill="transparent" pointer-events="all"/>':''}${svgPart(face,p.id)}</g>`;
+ }
+ return result;
+}
+function previewSVG(face){return `<svg viewBox="38 35 424 422" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${faceArtwork(face,faces[face].positions)}</svg>`;}
+let selectedFace='okame',mode='easy',positions={},history=[],selected=null,screen='setup',drag=null,ghost=null,boardPoint=null;
+function setScreen(next){
+ screen=next;
+ for(const name of ['setup','play','result'])$(name).hidden=name!==next;
+ $('chooseFace').hidden=next!=='play';
+ $('app').classList.toggle('game-active',next==='play');
+ window.scrollTo(0,0);
+}
+function renderSetup(){
+ $('faceGrid').innerHTML=Object.entries(faces).map(([key,f])=>`<button class="face-card" data-face="${key}" aria-pressed="${key===selectedFace}" aria-label="${f.name}">${previewSVG(key)}<span class="selected-indicator" aria-hidden="true">✓</span><span class="face-name">${f.label}</span></button>`).join('');
+ for(const node of document.querySelectorAll('[data-mode]'))node.setAttribute('aria-pressed',String(node.dataset.mode===mode));
+}
+function setInstruction(){
+ let line='パーツを<ruby>選<rt>えら</rt></ruby>んで、<ruby>顔<rt>かお</rt></ruby>におこう';
+ if(selected)line=pieces.find(p=>p.id===selected).label+'をおきたい<ruby>場所<rt>ばしょ</rt></ruby>にタップ';
+ else if(Object.keys(positions).length===pieces.length)line='ぜんぶおけたよ！「<ruby>完成<rt>かんせい</rt></ruby>」をおそう';
+ $('instruction').innerHTML=line;
+ $('instruction').classList.toggle('active',Boolean(selected));
+}
+function updatePlay(){
+ $('board').innerHTML=faceArtwork(selectedFace,mode==='easy'?positions:{},mode==='easy');
+ $('board').classList.toggle('is-selected',Boolean(selected));
+ $('modeLabel').innerHTML=mode==='easy'?'かんたんモード':'<ruby>福笑<rt>ふくわら</rt></ruby>いモード';
+ $('parts').innerHTML=pieces.map(p=>{
+  const placed=Boolean(positions[p.id]), isSelected=selected===p.id;
+  return `<button class="part-card ${placed?'placed':''} ${isSelected?'selected':''}" data-piece="${p.id}" aria-pressed="${isSelected}" aria-label="${p.plain}${placed?'、配置済み':''}" ${placed&&mode==='blind'?'disabled':''}><svg viewBox="-62 -44 124 88" aria-hidden="true">${svgPart(selectedFace,p.id)}</svg><span class="part-label">${p.label}</span><span class="part-status" aria-hidden="true">✓</span></button>`;
+ }).join('');
+ const count=Object.keys(positions).length;
+ $('partCount').textContent=count+' / 6';
+ $('progressDots').innerHTML=pieces.map(p=>`<span class="${positions[p.id]?'done':''}"></span>`).join('');
+ $('finish').disabled=count!==pieces.length;
+ $('undo').disabled=history.length===0;
+ setInstruction();
+}
+function clearGame(){positions={};history=[];selected=null;cancelDrag();updatePlay();}
+function startGame(){setScreen('play');clearGame();}
+function goSetup(){cancelDrag();selected=null;renderSetup();setScreen('setup');}
+function place(id,at){
+ if(!at||!pieces.some(p=>p.id===id)||mode==='blind'&&positions[id])return;
+ history.push(Object.fromEntries(Object.entries(positions).map(([k,v])=>[k,[...v]])));
+ positions[id]=[Math.round(at.x*10)/10,Math.round(at.y*10)/10];
+ selected=null;updatePlay();
+}
+function coordinates(clientX,clientY){
+ let matrix=$('board').getScreenCTM();
+ if(!matrix)return null;
+ const p=$('board').createSVGPoint();p.x=clientX;p.y=clientY;
+ const q=p.matrixTransform(matrix.inverse());
+ if(q.x<0||q.x>500||q.y<0||q.y>500)return null;
+ return q;
+}
+function beginDrag(e,id,source){
+ if(e.button!==0||!e.isPrimary||!id||mode==='blind'&&positions[id])return;
+ e.preventDefault();e.stopPropagation();
+ if(drag)cancelDrag();
+ drag={id,source,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+ try{source.setPointerCapture(e.pointerId);}catch{}
+}
+function showGhost(e){
+ if(!ghost){
+  ghost=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  ghost.setAttribute('viewBox','-62 -44 124 88');ghost.setAttribute('class','ghost');
+  ghost.innerHTML=svgPart(selectedFace,drag.id);
+  document.body.append(ghost);
+ }
+ const m=$('board').getScreenCTM(),scale=m?Math.abs(m.a):1;
+ ghost.style.width=Math.max(70,124*scale)+'px';ghost.style.height=Math.max(50,88*scale)+'px';
+ ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';
+}
+function cancelDrag(){
+ const d=drag;drag=null;boardPoint=null;
+ if(d){try{if(d.source.hasPointerCapture(d.pointerId))d.source.releasePointerCapture(d.pointerId);}catch{}}
+ if(ghost){ghost.remove();ghost=null;}
+}
+function moveDrag(e){
+ if(!drag||drag.pointerId!==e.pointerId)return;
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7)drag.moved=true;
+ if(drag.moved){e.preventDefault();showGhost(e);}
+}
+function endDrag(e){
+ if(!drag||drag.pointerId!==e.pointerId)return;
+ e.preventDefault();
+ const {id,moved}=drag;
+ const at=coordinates(e.clientX,e.clientY);
+ cancelDrag();
+ if(moved){if(at)place(id,at);}
+ else {selected=selected===id?null:id;updatePlay();}
+}
+$('faceGrid').addEventListener('click',e=>{
+ const btn=e.target.closest('[data-face]');if(!btn)return;
+ selectedFace=btn.dataset.face;renderSetup();
+});
+for(const btn of document.querySelectorAll('[data-mode]'))btn.addEventListener('click',()=>{
+ mode=btn.dataset.mode;renderSetup();
+});
+$('start').addEventListener('click',startGame);
+$('chooseFace').addEventListener('click',goSetup);
+$('resultChoose').addEventListener('click',goSetup);
+$('again').addEventListener('click',startGame);
+$('parts').addEventListener('pointerdown',e=>{
+ const card=e.target.closest('[data-piece]');if(!card||card.disabled)return;
+ beginDrag(e,card.dataset.piece,card);
+});
+$('parts').addEventListener('click',e=>{
+ // Pointer taps are handled above; detail=0 is keyboard activation.
+ if(e.detail!==0)return;
+ const card=e.target.closest('[data-piece]');if(!card||card.disabled)return;
+ selected=selected===card.dataset.piece?null:card.dataset.piece;updatePlay();
+});
+$('board').addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ e.preventDefault();
+ const hit=e.target.closest('[data-piece]');
+ if(hit&&mode==='easy'&&!selected){
+  beginDrag(e,hit.dataset.piece,$('board'));return;
+ }
+ boardPoint={id:e.pointerId,x:e.clientX,y:e.clientY};
+ try{$('board').setPointerCapture(e.pointerId);}catch{}
+});
+$('board').addEventListener('pointerup',e=>{
+ if(drag)return;
+ if(!boardPoint||boardPoint.id!==e.pointerId)return;
+ const tapped=Math.hypot(e.clientX-boardPoint.x,e.clientY-boardPoint.y)<12;
+ boardPoint=null;
+ if(tapped&&selected)place(selected,coordinates(e.clientX,e.clientY));
+});
+document.addEventListener('pointermove',moveDrag,{passive:false});
+document.addEventListener('pointerup',endDrag,{passive:false});
+document.addEventListener('pointercancel',e=>{if(drag&&drag.pointerId===e.pointerId)cancelDrag();if(boardPoint&&boardPoint.id===e.pointerId)boardPoint=null;});
+window.addEventListener('blur',cancelDrag);
+$('undo').addEventListener('click',()=>{if(history.length){positions=history.pop();selected=null;cancelDrag();updatePlay();}});
+$('reset').addEventListener('click',clearGame);
+$('finish').addEventListener('click',()=>{
+ if(Object.keys(positions).length!==pieces.length)return;
+ cancelDrag();selected=null;
+ $('resultArt').innerHTML=faceArtwork(selectedFace,positions);
+ $('resultArt').setAttribute('aria-label',faces[selectedFace].name+'のできあがった顔');
+ $('saveMessage').textContent='';
+ setScreen('result');
+});
+async function exportPNG(){
+ const btn=$('saveImage'),exportFace=selectedFace;btn.disabled=true;
+ $('saveMessage').textContent='画像を準備しています…';
+ try{
+  const markup=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="1000" height="1000"><rect width="500" height="500" fill="#fff9ee"/>${faceArtwork(exportFace,positions)}</svg>`;
+  const image=new Image();
+  const url=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml;charset=utf-8'}));
+  try{
+   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('画像の作成に失敗'));image.src=url;});
+   const canvas=document.createElement('canvas');canvas.width=1000;canvas.height=1000;
+   const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,1000,1000);
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+   if(!blob)throw new Error('PNGの作成に失敗');
+   const fileName='fukuwarai-'+exportFace+'.png';
+   const link=document.createElement('a');link.download=fileName;
+   const pngURL=URL.createObjectURL(blob);link.href=pngURL;
+   if('download' in link){
+    document.body.append(link);link.click();link.remove();
+    $('saveMessage').textContent='PNG画像の保存を開始しました。';
+    // Always provide a visible fallback on iOS, where save destinations vary.
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){
+     $('fallbackImage').src=canvas.toDataURL('image/png');
+     $('saveFallback').hidden=false;
+     $('saveMessage').textContent='画像を長押しして保存することもできます。';
+    }
+   }else{
+    $('fallbackImage').src=canvas.toDataURL('image/png');
+    $('saveFallback').hidden=false;
+   }
+   setTimeout(()=>URL.revokeObjectURL(pngURL),30000);
+  }finally{URL.revokeObjectURL(url);}
+ }catch(err){
+  $('saveMessage').textContent='画像を保存できませんでした。もう一度お試しください。';
+  console.error(err);
+ }finally{btn.disabled=false;}
+}
+$('saveImage').addEventListener('click',exportPNG);
+$('closeFallback').addEventListener('click',()=>{$('saveFallback').hidden=true;$('fallbackImage').removeAttribute('src');});
+renderSetup();
+</script>
+</body>
+</html>
